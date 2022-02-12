@@ -1,14 +1,12 @@
 <p><strong>CA65HL</strong></p>
 
-<p>&nbsp;</p>
-
 <p><strong>&nbsp; &nbsp; Overview</strong></p>
 
 <p>&nbsp; &nbsp; This is a macro package for use with the ca65 assembler (from the&nbsp;cc65 cross development package) that adds high-level functionality to the assembler. There is no library or 6502 code used, it only extends the syntax and functionality of the assembler. At this point it is targeted for compatibility with the NMOS 6502, so some code generated will not use more advanced features of the 65c02 or higher. All code generated&nbsp;corresponds directly to underlying assembly and with an understanding of the macro code, all assembly code can still be controlled directly in almost every case. The macros have (almost) no ability to optimize based on the previous code used; the programmer/developer must be aware of what optimizations are available.</p>
 
 <p>&nbsp;</p>
 
-<p>Note: Please use a recent snapshot version of ca65,&nbsp;available&nbsp;as part of the cc65 package, avaliable here:&nbsp;<a href="http://sourceforge.net/projects/cc65/files/">http://sourceforge.net/projects/cc65/files/</a></p>
+<p>Note: Please use a recent snapshot version of ca65,&nbsp;available&nbsp;as part of the cc65 package, avaliable here:&nbsp;<a href="https://github.com/cc65/cc65">https://github.com/cc65/cc65</a></p>
 
 <p>&nbsp;</p>
 
