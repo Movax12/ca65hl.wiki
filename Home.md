@@ -22,7 +22,7 @@
 </div>
 
 <div>
-<h2><a href="/wiki/show/ca65hl/Loop_Structures">3. Loop Structures</a></h2>
+<h2><a href="https://github.com/Movax12/ca65hl/wiki/Loop-Structures">3. Loop Structures</a></h2>
 </div>
 
 <div>
