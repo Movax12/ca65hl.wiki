@@ -15,7 +15,7 @@
 
 <p>&nbsp;</p>
 
-<h2><a href="/wiki/show/ca65hl/Conditional_expressions">1. Conditional Expressions</a></h2>
+<h2><a href="https://github.com/Movax12/ca65hl/wiki/Conditional-Expressions">1. Conditional Expressions</a></h2>
 
 <div>
 <h2><a href="/wiki/show/ca65hl/If_Statement">2. If Statement</a></h2>
