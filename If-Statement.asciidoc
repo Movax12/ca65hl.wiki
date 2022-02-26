@@ -1,33 +1,28 @@
- The if statement is quite flexible. There are two kinds: An if
-statement starting a block of code and a stand alone if statement.
+The *if* statement is quite flexible. There are two kinds: An *if*
+statement starting a block of code and a stand alone *if* statement.
 
-If statement code block
-
- 
+If Statement Code Block
 
 This is very similar to most high level programming syntax. The keywords
-to create a block are: *if*, *else*,* elseif*,* endif*. The conditional
+to create a block are: *if*, *else*, *elseif*, *endif*. The conditional
 expression follows the syntax
 link:/wiki/show/ca65hl/Conditional_Expression[here.]
 
-The standard if-else-end block:
-
 ....
-if <conditional expression>
+if <condition>
     ; execute here if true
 else
     ; execute here if false
 endif
 ....
 
-The if will generate appropriate branches depending on the condition(s).
-The else actually generates a *jmp* to the end of the if block. If you
-know a specific CPU flag will always be set/clear when the else is
+The *if* statement will generate appropriate branches depending on the condition(s).
+The *else* or *elseif* statement generates a *JMP* instruction to the end of the if block.
+If a CPU flag can be known to always be set/clear when the *else* or *elseif* is
 encountered you can tell it to branch on that condition instead, using
 that known state:
-
 ....
-if <conditional expression>
+if <condition>
     ; execute here if true
     lda #1    ; Z flag will not ever be set after this instruction
 else Z clear
@@ -35,15 +30,21 @@ else Z clear
 endif
 ....
 
-Of course, you can omit the *else* for standard if-end code blocks.
-There is also an *elseif* statement to stay on the current block level.
+With *elseif*:
+
+....
+if <condition>
+    ; execute here if true
+    lda #1    ; Z flag will not ever be set after this instruction
+elseif <condition>, Z clear
+    ;execute here if false
+endif
+....
 
 Long branches
 
- 
-
 By default, the if macro will generate appropriate branch opcodes. If
-the if block is too long (more than 127 bytes) ca65 will generate an
+the branch is too far away ca65 will generate an
 error. The macro command setLongBranch can be used:
 
 ....
@@ -52,24 +53,22 @@ setLongBranch -     ; use branch instructions.
 ....
 
 There is also a feature to indicate at link if the long branch was not
-needed:
+needed: (not implemented yet)
 
 ....
 setLongBranch +, +    ; if a code block is less than 127 bytes, the linker will say that a long branch is not needed here
 setLongBranch +, -    ; don't warn about code blocks less than 127 bytes
 ....
 
-If statement with goto or break
+If statement with *goto* or *break*
 
 ....
-if <conditional expression> goto Label
+if <conditional expression> goto userLabel
 if <conditional expression> break
 ....
 
- 
-
-If the statement ends with a break or goto it will be evaluated as
-a statement on its own and there is no corresponding *endif.*
+If the statement ends with a *break* or *goto* it will be evaluated as
+a statement on its own and there is no corresponding *endif*.
 
 When using *goto*, a label should immediately follow. The macro will
 generate a branch to this label. Long branching works here as well.
