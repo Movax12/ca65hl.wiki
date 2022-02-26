@@ -16,7 +16,7 @@ do&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&n
 &nbsp; &nbsp; sta puthere, x
 &nbsp; &nbsp; inx
 &nbsp;&nbsp; &nbsp;cpx #$10
-while not equal</pre>
+while !equal</pre>
 
 <div>This can also use a slightly different syntax with the keywords <strong>repeat </strong>and <strong>until</strong>. These are&nbsp;functionally the same, except&nbsp;that the <strong>until</strong>&nbsp;negates the condition at the end:</div>
 
