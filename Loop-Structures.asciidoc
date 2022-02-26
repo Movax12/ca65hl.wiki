@@ -1,10 +1,9 @@
 There are two main kinds of loops: *do*...*while* and *while
 do*...*endwhile.*
 
-Do...while <conditional expression>
+*do*...*while* <conditional expression>
 
-This simply creates a loop that repeats while the condition is true:
-
+Loop while the condition is true:
 ....
 ldx #$00
 do                    ; loop from x = 0 to 15
@@ -16,8 +15,7 @@ while !equal
 ....
 
 This can also use a slightly different syntax with the keywords *repeat*
-and *until*. These are functionally the same, except that the
-*until* negates the condition at the end:
+and *until*. These are the same, except that the *until* negates the condition at the end:
 
 ....
 ldx #$00
@@ -41,13 +39,13 @@ until inx = #$10
 
 While <conditional expression> do...endwhile
 
-This is a loop that is started with a condition. It can optionally use a flag
-condition as a parameter if you know a flag condition will be set and
-wish to use a branch instruction.
+This is a loop that is started with a condition.
+(Code following *while* will be output at the position of
+the *endwhile*
 
 ....
 ldx #$00
-while inx : x < #$10        ; loop from x = 1 to 15
+while inx : x < #$10 do       ; loop from x = 1 to 15
     lda fromhere, x
     sta puthere, x
 endwhile
