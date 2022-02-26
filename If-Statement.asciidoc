@@ -6,7 +6,7 @@ If Statement Code Block
 This is very similar to most high level programming syntax. The keywords
 to create a block are: *if*, *else*, *elseif*, *endif*. The conditional
 expression follows the syntax
-link:/wiki/show/ca65hl/Conditional_Expression[here.]
+link:https://github.com/Movax12/ca65hl/wiki/Conditional-Expressions[here.]
 
 ....
 if <condition>
