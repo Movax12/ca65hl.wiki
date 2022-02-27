@@ -127,7 +127,7 @@ mb a := foo[ 3 + y ]
 
 === Integration Into Conditional Expression Evaluation
 
-When processing a conditional statement, if the statment doesn't match an instruction, macro and any of the supported operators are found, the will be evaluated. 
+When processing a conditional statement, if the statement doesn't match an instruction, macro and any of the supported operators are found, the will be evaluated. 
 
 Examples: 
 
