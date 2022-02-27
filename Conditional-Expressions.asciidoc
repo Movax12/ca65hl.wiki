@@ -192,6 +192,6 @@ if (!( !C set && !N set && !V set))
 endif
 ....
 
-https://www.assembla.com/spaces/ca65hl/wiki/av7Laguwer4PkLacwqjQYw[Home]
+https://github.com/Movax12/ca65hl/wiki[Home]
 
  
