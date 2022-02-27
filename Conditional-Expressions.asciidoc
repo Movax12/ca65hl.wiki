@@ -1,5 +1,5 @@
 The *if* statement and looping macros generate branch instructions based on the condition passed. In the simplest form they expect an expression of both
-a 6502 flag name as a single uppercase character: *C, Z, N, V, G*. Followed by *set* or *clear*. Due to this, one should avoid using *C Z N V G* or *clear* or *set* as identifiers. (G represents 'greater than', but this should be avoided where possible due to it requiring two branch instructions to evaluate.) The *set* or *clear* are not required. If omitted, the flag will be processed as if *set* was used. If *clear* is used the branch for the flag will be inverted. 
+a 6502 flag name as a single uppercase character: *C Z N V* or *G*. Followed by *set* or *clear*. Due to this, one should avoid using *C Z N V G* or *clear* or *set* as identifiers. (*G* represents 'greater than', but this should be avoided where possible due to it requiring two branch instructions to evaluate.) The *set* or *clear* are not required. If omitted, the flag will be processed as if *set* was used. If *clear* is used the branch for the flag will be inverted. 
 
 In the simplest use in an if statement:
 
@@ -19,7 +19,7 @@ if (!C set)
 endif
 ....
 
-Using the https://cc65.github.io/doc/ca65.html#ss12.7[C-style macros] in ca65, it's trivial to setup (included) alternative flag
+Using the https://cc65.github.io/doc/ca65.html#ss12.7[C-style macros] in ca65, it's trivial to setup (the included) alternative flag
 names. In use, these defines can be followed by *set* or *clear*:
 
 ....
@@ -90,19 +90,15 @@ if ( jsr inRange == C set )
 endif
 ....
 
- 
 
-*Note:* Using the *==* or *!=* symbol is a way of defining which flag to test
-and is not truly equality. It could be thought of as "If this __results__ in this flag being set/clear then the expression is
-TRUE."
+*Note:* Using the *==* or *!=* symbol is a way of defining which flag to test and is not truly equality. It could be thought of as "If this __results__ in this flag being set/clear then the expression is TRUE."
 
-== *Logical AND/OR Support*
+== Logical AND/OR Support
 
 All conditional statements support logical AND and OR in the the expression, with the default operators *&&* and *||* (which will
 also match *.and* and *.or* tokens in ca65.)
 
 == Parentheses
- 
 
 Parentheses can be used to generate more complex branching logic:
 
@@ -110,8 +106,7 @@ Parentheses can be used to generate more complex branching logic:
 if ((( lda foo == negative && ldx bar == zero) || lda foo == zero) && (ror bar == C set || ldx baz : inx == zero)) goto myLabel
 ....
 
-Parentheses can be used in any order to help create complex branching
-logic.
+Parentheses can be used in any order to help create complex branching logic.
 
 Parentheses should also be used to have the macro code ignore an enclosed section if required. For example, if your inline macro or code
 uses characters in its parameters that would normally be recognized as part of a conditional expression, you can enclose the parameters
@@ -193,5 +188,3 @@ endif
 ....
 
 https://github.com/Movax12/ca65hl/wiki[Home]
-
- 
