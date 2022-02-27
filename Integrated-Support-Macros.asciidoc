@@ -42,7 +42,7 @@ endif
 ....
 
  
-=== Macro *mb* support:
+=== Macro *mb*
 
 The *mb* macro is designed to make moving byte values and performing byte operations easier, with a bit of higher level syntax. Used alone,
 it requires an assignment operator: 
@@ -153,3 +153,4 @@ endif
 Note: in these examples, the accumulator will be changed, but 'foo' will
 not.
 
+https://github.com/Movax12/ca65hl/wiki[Home]
