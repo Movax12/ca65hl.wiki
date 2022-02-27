@@ -133,22 +133,21 @@ mb a := foo[ 3 + y ]
 
 When processing a conditional statement, if the statment doesn't match an instruction, macro and any of the supported operators are found, the will be evaluated. 
 
-Example: 
+Examples: 
 
 ....
 if foo >> 1 == carry set
     ; bit zero of foo is set 
 endif
-; or
+
 if foo & #%00000001
     ; bit zero of foo is set, since the default condition is non-zero is true
 endif
-; or 
-....
 
 if foo & #%00100101 = #%00100101 +
     ; if all bits match do code +
 endif
+....
 
 Note: in these examples, the accumulator will be changed, but 'foo' will
 not.
