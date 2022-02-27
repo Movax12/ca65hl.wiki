@@ -73,7 +73,7 @@ a statement on its own and there is no corresponding *endif*.
 When using *goto*, a label should immediately follow. The macro will
 generate a branch to this label. Long branching works here as well.
 
-When using *break*, the current loop will be exited immediately. (If not
+When using *break*, the current loop will be exited if the condition passes. (If not
 inside a loop, it will generate an error.)
 
 https://github.com/Movax12/ca65hl/wiki[Home]
