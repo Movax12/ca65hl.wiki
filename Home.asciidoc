@@ -15,6 +15,7 @@ Boolean expressions. Loop statements are essentially the same thing and use the 
 
 == https://github.com/Movax12/ca65hl/wiki/If-Statement[2. If Statement]
 
-== https://github.com/Movax12/ca65hl/wiki/Loop-Structures[3. Loop Structures]
+== https://github.com/Movax12/ca65hl/wiki/Integrated-Support-Macros[3. Integrated Support Macros]
 
-== https://github.com/Movax12/ca65hl/wiki/Integrated-Support-Macros[4. Integrated Support Macros]
+== https://github.com/Movax12/ca65hl/wiki/Loop-Structures[4. Loop Structures]
+
