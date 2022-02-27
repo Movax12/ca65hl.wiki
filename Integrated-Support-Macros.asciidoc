@@ -2,8 +2,7 @@ There are two macros that are included as a part of this package that allow some
 
 === Comparison Macro
 
-It is designed to be used inline with a conditional expression. For example, in an if statement since it sets the flag to be tested
-depending on the operator. For example:
+Designed to be used inline with a conditional expression. For example:
 
 ....
 lda height
@@ -12,9 +11,7 @@ if a >= #$F0
 endif
 ....
 
-Here, the a macro is called (expanded) by the *if* macro and the rest of the expression is passed to comp for evaluation. It generates a small
-amount of code for the comparison of the accumulator to the constant. (In this case *cmp #$F0*). It then sets the flag condition to C set. 
-The accumulator will be used by default if a recognized identifier is found, so this also will work:
+Here, the a macro is called (expanded). It generates a small amount of code for the comparison of the accumulator to the constant. (In this case *cmp #$F0*). It then sets the flag condition to C set. If a recognized identifier is found, so this also will work:
 
 ....
 if height >= #$F0
@@ -30,7 +27,6 @@ If you wish to use another register, it will recognize and use the appropriate c
 if x < #$60
     ;..
 endif
-
 
 if y = foo
     ;..
