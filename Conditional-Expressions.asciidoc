@@ -114,7 +114,7 @@ Parentheses can be used to generate more complex branching logic:
 if ((( lda foo == negative && ldx bar == zero) || lda foo == zero) && (ror bar == C set || ldx baz : inx == zero)) goto myLabel
 ....
 
-Parentheses can be used in any order to help create complex branching logic.
+Logical AND/OR with parentheses can be used in any order to help create complex branching logic.
 
 Parentheses should also be used to have the macro code ignore an enclosed section if required. For example, if your inline macro or code
 uses characters in its parameters that would normally be recognized as part of a conditional expression, you can enclose the parameters
