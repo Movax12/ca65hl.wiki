@@ -98,7 +98,15 @@ endif
 All conditional statements support logical AND and OR in the the expression, with the default operators *&&* and *||* (which will
 also match *.and* and *.or* tokens in ca65.)
 
-== Parentheses
+Example:
+
+....
+if ( C set || N set && V set) 
+    ; code
+endif
+....
+
+=== Parentheses
 
 Parentheses can be used to generate more complex branching logic:
 
@@ -128,7 +136,7 @@ if (mySuperCoolMacro(foo && bar)) goto myLabel
 The macro will have to check for, and remove any parentheses, but the &&
 will be ignored by the *if* macro.
 
-== Braces (Curly Brackets)
+=== Braces (Curly Brackets)
 
 Curly braces should be used to enclose the entire parameter line if
 including any commas for any reason, such as an inline index
@@ -140,7 +148,7 @@ if {( ldx list,y == negative )}
 endif
 ....
 
-== Implied Register Loading and Expression Evaluation
+=== Implied Register Loading and Expression Evaluation
 
 If a condition references an identifier alone, the macro code will default to using the accumulator to load the identifier via a
 *lda* instruction. As well, if no flag is specified with either the double equal (==), not equal (!=) or *setBranch*, and the macro has
@@ -160,7 +168,7 @@ endif
 ....
 
  
-== Inverting logic
+=== Inverting logic
 
 By default, the logical 'boolean not' operator is *.not* or *!*. You can negate an individual condition, or an entire parentheses set:
 
