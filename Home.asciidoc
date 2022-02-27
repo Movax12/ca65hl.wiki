@@ -1,0 +1,20 @@
+= CA65HL
+
+=== Overview
+
+This is a macro package for use with the ca65 assembler (from the cc65 cross development package) that adds high-level functionality to the
+assembler. There is no library or 6502 code used, it only extends the syntax and functionality of the assembler. At this point it is targeted
+for compatibility with the NMOS 6502; code output will not use more advanced features of the 65c02 or higher. All macro code corresponds
+directly to underlying assembly and all assembly code can still be controlled directly in almost every case. The macros have no ability to
+optimize based on the previous code used; the programmer/developer must be aware of what optimizations are available.
+
+The main feature is **if** flow control. The **if** statement logic is based on 6502 CPU flags and branch statements, not an evaluation of a
+Boolean expressions. Loop statements are essentially the same thing and use the same code.
+
+== https://github.com/Movax12/ca65hl/wiki/Conditional-Expressions[1. Conditional Expressions]
+
+== https://github.com/Movax12/ca65hl/wiki/If-Statement[2. If Statement]
+
+== https://github.com/Movax12/ca65hl/wiki/Loop-Structures[3. Loop Structures]
+
+== link:/wiki/show/ca65hl/Integrated_Support_Macros[4. Integrated Support Macros]
