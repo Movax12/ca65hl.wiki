@@ -1,0 +1,155 @@
+There are two macros that are included as a part of this package that allow some more features. One is an comparison macro. The other is primary for assignment, or moving a byte value through some steps including loading and storing.
+
+=== Comparison Macro
+
+It is designed to be used inline with a conditional expression. For example, in an if statement since it sets the flag to be tested
+depending on the operator. For example:
+
+....
+lda height
+if a >= #$F0
+   ; too high code
+endif
+....
+
+Here, the a macro is called (expanded) by the *if* macro and the rest of the expression is passed to comp for evaluation. It generates a small
+amount of code for the comparison of the accumulator to the constant. (In this case *cmp #$F0*). It then sets the flag condition to C set. 
+The accumulator will be used by default if a recognized identifier is found, so this also will work:
+
+....
+if height >= #$F0
+    ; too high code
+endif
+....
+
+Valid comparison operators: *= <> > < >= <=*
+
+If you wish to use another register, it will recognize and use the appropriate comparison instruction:
+
+....
+if x < #$60
+    ;..
+endif
+
+
+if y = foo
+    ;..
+endif
+
+if ldy height >= #$F0
+    ; too high code
+endif
+....
+
+ 
+=== Macro *mb* support:
+
+The *mb* macro is designed to make moving byte values and performing byte operations easier, with a bit of higher level syntax. Used alone,
+it requires an assignment operator: 
+
+....
+mb a := foo
+....
+
+This would output the expected: *lda foo*
+
+The macro tries to determines what instructions to generate for the commands/values is on the right side of an assignment and assign it to
+whatever is on the left.
+
+....
+mb foo := bar 
+....
+
+So, foo and bar can both be either a 6502 register or memory address (variable). If for example:
+
+....
+mb x := a 
+....
+
+It will output a *tax* instruction. The left side is limited to a memory
+address or register, but the right side can also be a simple expression,
+using a single register.
+....
+mb x := CurrentWorld + #1 & #%00000111
+....
+
+It will figure out the right side is going to have to use the accumulator due to the operators, output the correct code ending with a
+*tax*. If the assignment was the accumulator, there would be no output for the assignment (since the accumulator is already holding the
+result). *Evaluation is limited to simply scanning from left to right*, there is no implied or explicit precedence.
+
+
+If you have two variable names and no indication of the register to use, the default is to use the accumulator. This can be overridden as:
+
+....
+mb x, var1 := var2
+; output:
+; ldx var2
+; stx var1
+....
+
+An error will be generated if you try to force an index register with functionality that requires the accumulator.
+
+Operators supported:
+
+....
+&     bit and
+|     bit or
+^     bit eor
++     add, clear carry 1st
++c    add with carry
+-     sub, set carry 1st 
+-c    sbc with carry
+<<    shift reg a left        (followed by a constant value)
+>>    shift reg a right       (followed by a constant value)
+....
+
+If you want to use math at build to generate a constant, enclose the constant in parentheses and the macro code will skip it and pass it to
+the assembler:
+....
+mb a := #(FOO * 4 + 2)      ; just generate: lda #(FOO * 4 + 2)
+....
+
+=== Extended Syntax
+
+As well, when using *mb*, you can use an alternate syntax for indexing values. For example:
+
+....
+; traditional assembly:
+lda foo + 3
+; mb macro:
+mb a := foo[ 3 ]
+....
+
+You can also index with x, or y as allowed by the 6502 instruction set:
+
+....
+; traditional assembly:
+lda foo + 3, y 
+; mb macro:
+mb a := foo[ 3 + y ]
+....
+
+=== Integration Into Conditional Expression Evaluation
+
+When processing a conditional statement, if the statment doesn't match an instruction, macro and any of the supported operators are found, the will be evaluated. 
+
+Example: 
+
+....
+if foo >> 1 == carry set
+    ; bit zero of foo is set 
+endif
+; or
+if foo & #%00000001
+    ; bit zero of foo is set, since the default condition is non-zero is true
+endif
+; or 
+....
+
+if foo & #%00100101 = #%00100101 +
+    ; if all bits match do code +
+endif
+
+Note: in these examples, the accumulator will be changed, but 'foo' will
+not.
+
