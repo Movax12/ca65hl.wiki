@@ -6,7 +6,7 @@ Designed to be used inline with a conditional expression. For example:
 
 ....
 lda height
-if a >= #$F0
+if ( a >= #$F0 )
    ; too high code
 endif
 ....
@@ -14,7 +14,7 @@ endif
 Here, the a macro is called (expanded). It generates a small amount of code for the comparison of the accumulator to the constant. (In this case *cmp #$F0*). It then sets the flag condition to C set. If a recognized identifier is found, so this also will work:
 
 ....
-if height >= #$F0
+if ( height >= #$F0 )
     ; too high code
 endif
 ....
@@ -24,15 +24,15 @@ Valid comparison operators: *= <> > < >= <=*
 If you wish to use another register, it will recognize and use the appropriate comparison instruction:
 
 ....
-if x < #$60
+if ( x < #$60 )
     ;..
 endif
 
-if y = foo
+if ( y = foo )
     ;..
 endif
 
-if ldy height >= #$F0
+if ( ldy height >= #$F0 )
     ; too high code
 endif
 ....
@@ -132,16 +132,16 @@ When processing a conditional statement, if the statement doesn't match an instr
 Examples: 
 
 ....
-if foo >> 1 == carry set
+if ( foo >> 1 == carry set )
     ; bit zero of foo is set 
 endif
 
-if foo & #%00000001
+if ( foo & #%00000001 )
     ; bit zero of foo is set, since the default condition is non-zero is true
 endif
 
-if foo & #%00100101 = #%00100101 +
-    ; if all bits match do code +
+if ( foo & #%00100101 = #%00100101 )
+    ; if all bits match do code
 endif
 ....
 
