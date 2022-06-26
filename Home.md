@@ -1,4 +1,4 @@
-# CA65HL
+
 
 ### Overview
 
@@ -24,7 +24,7 @@ The **if** statement and looping macros generate branch instructions
 based on the condition passed. In the simplest form they expect an
 expression of both a 6502 flag name as a single uppercase character: **C
 Z N V** or **G**. Followed by **set** or **clear**. Due to this, one
-should avoid using **C Z N V G** or **clear** or **set** as identifiers.
+should avoid using **C Z N V G** or **set** or **clear** as identifiers.
 (**G** represents 'greater than', but this should be avoided where
 possible due to it requiring two branch instructions to evaluate.) The
 **set** or **clear** are not required. If omitted, the flag will be
@@ -65,6 +65,12 @@ use in a statement, these defines can be followed by **set** or **clear**:
     .define greater             G
     .define lessORequal        !G
 
+Example:
+
+    if (carry set || equal)
+    ; do code here if C flag or Z flag is set
+    endif
+
 ### Macro "Functions" and Inline Code Expressions
 
 If the expression does not match a flag definition as described above,
@@ -85,7 +91,7 @@ Example:
      .else
        .error "No register passed."
      .endif
-      setBranch N set        ; tell the conditional statement to test the N flag, could also use 'negative'
+      setBranch N set        ; tell the conditional statement to test the N flag.
     .endmacro                ; when using this macro, 'N set' could be thought of as true, N clear as false.
 
 The macro defines which CPU flag to test and can then be used in the **if** statement:
@@ -96,11 +102,13 @@ The macro defines which CPU flag to test and can then be used in the **if** stat
 
 As well, assembly code can be used to determine the condition, with any
 number of assembly statements and macros separated by colons. If **setBranch** is 
-not used to define the CPU flag, double equal (==) or the not equal (!=) followed 
-by the flag to be tested. The latter will invert the flag to be tested. Example:
+not used to define the CPU flag, a double equal (==) or not equal (!=) followed 
+by the flag to be tested can be used. The latter will invert the flag to be tested. 
+
+Example:
 
     if ( lda foo : tay : dey == zero )
-    ; do code if MyVariable is equal to 1
+    ; do code if foo is equal to 1
     endif
 
 Another Example:
@@ -109,7 +117,7 @@ Another Example:
      ; do stuff if in range
     endif
 
-Using this method of defining a branch could be thought of as "If
+Using this method of defining a branch, could be thought of as "If
 this *results* in this flag being set/clear then the expression is
 TRUE."
 
@@ -132,7 +140,7 @@ Parentheses can be used to generate more complex branching logic:
     if ((( lda foo == negative && ldx bar == zero) || lda foo == zero) && (ror bar == C set || ldx baz : inx == zero)) goto myLabel
 
 Logical AND/OR with parentheses can be used in any order to create
-complex branching logic.
+branching logic.
 
 Parentheses should also be used to have the macro code ignore an
 enclosed section if required. For example, if your inline macro or code
@@ -160,7 +168,7 @@ Curly braces should be used to enclose the entire parameter line if
 including any commas for any reason, such as an inline index
 instruction:
 
-    if {( ldx list,y == negative )}
+    if {( lda list,y == negative )}
     ; some code
     endif
 
@@ -186,7 +194,7 @@ Example:
 
 ### Inverting logic
 
-The 'boolean not' operator is **.not** or **!**. An individual condition, or 
+The 'not' operator is **.not** or **!**. An individual condition, or 
 an entire parentheses set can be negated:
 
     if (!myFlag)
@@ -243,33 +251,48 @@ With **elseif**:
         ; execute here if true
         lda #1    ; Z flag will not ever be set after this instruction
     elseif <condition>, Z clear
-        ;execute here if false
+        ;execute here if second condition true
     endif
 
-Long branches:
+For greatest compatibility, only pass the single letter flag, with an 
+optional 'set or 'clear' with **else** or **elseif**.
+
+## Long branches:
 
 By default, the if macro will generate appropriate branch opcodes. If
 the branch is too far away ca65 will generate an error. The macro
-command setLongBranch can be used:
+command **setLongBranch** can be used:
 
-    setLongBranch +     ; branch to jmp instruction to control prgram flow
-    setLongBranch -     ; use branch instructions  to control prgram flow
+    setLongBranch +     ; use JMP instruction to branch
+    setLongBranch -     ; use branch instructions only
+
+Or:
+
+
+    setLongBranch on    ; use JMP instruction to branch
+    setLongBranch off   ; use branch instructions only
+
 
 There is also a feature to indicate at link if the long branch was not
-needed: (not implemented yet)
+needed:
 
     setLongBranch +, +    ; if a code block is less than 127 bytes, the linker will say that a long branch is not needed here
     setLongBranch +, -    ; don't warn about code blocks less than 127 bytes
 
+The **if** macro can also accept an optional **long** or **short** parameter:
+
+    if <condition>, long  ; use JMP instruction to branch, regardless of setLongBranch setting
+    if <condition>, short ; use branch instruction to branch, regardless of setLongBranch setting
+
 #### If Statement with **goto** or **break**
 
-    if <conditional expression> goto userLabel
-    if <conditional expression> break
+    if <condition> goto userLabel
+    if <condition> break
 
 If the statement ends with a **break** or **goto** it will be evaluated
 as a statement on its own and there is no corresponding **endif**.
 
-When using **goto**, a label should immediately follow. The macro will
+When using **goto**, a label name should immediately follow. The macro will
 generate a branch to this label. Long branching works here as well.
 
 When using **break**, the current loop will be exited if the condition
@@ -279,7 +302,7 @@ passes. (If not inside a loop, it will generate an error.)
 
 There are two macros that are included as a part of this package that
 allow some more features. One is an comparison macro. The other is
-primary for assignment, or moving a byte value through some steps
+primarily for assignment, or moving a byte value through some steps
 including loading and storing.
 
 ### Comparison Macro
@@ -343,7 +366,7 @@ expression, using a single register.
 
     mb x := CurrentWorld + #1 & #%00000111
 
-It will figure out the right side is going to have to use the
+The macro will determine right side is going to have to use the
 accumulator due to the operators, output the correct code ending with a
 **tax**. If the assignment was the accumulator, there would be no output
 for the assignment (since the accumulator is already holding the
@@ -381,8 +404,13 @@ the assembler:
 
 ### Extended Syntax
 
-As well, when using **mb**, you can use an alternate syntax for indexing
-values. For example:
+In the file **ca65hl.h** there is an check for the global identifier
+**_CA65HL_USE_CUSTOM_SYNTAX_** If it is not defined or defined as a non-zero 
+value, **customSyntax.h** will be included in the source. This file enables
+an optional syntax for 6502 assembly that allows offsets and indexed opcodes 
+to be written like arrays.
+
+For example:
 
     ; traditional assembly:
     lda foo + 3
@@ -416,7 +444,7 @@ Examples:
         ; if all bits match do code
     endif
 
-The indexed sytax can also be used:
+The array syntax can also be used:
 
     if ( foo[ x + 3 ] >= #1 )
         ; 
@@ -427,11 +455,6 @@ The indexed sytax can also be used:
     endif
 
 ## Loop Structures
-
-There are two main kinds of loops: 
-**do**…​**while &lt;condition&gt;**
-and 
-**while &lt;condition&gt; do**…​**endwhile.**
 
 #### The do…while loop
 
@@ -468,9 +491,8 @@ example:
 
 #### The while - do...endwhile
 
-This is a loop that is started with a condition. (Actual
-implementation: Code following **while** will be output at the position
-of the **endwhile**, and JMP instruction at the start of the loop.)
+This is a loop that is started with a condition.
+A **JMP** instruction is used to loop at **endwhile**.
 
     ldx #$00
     while (inx : x < #$10) do       ; loop from x = 1 to 15
@@ -478,5 +500,210 @@ of the **endwhile**, and JMP instruction at the start of the loop.)
         sta puthere, x
     endwhile
 
-For more information see: <a href="https://github.com/Movax12/ca65hl"
-class="bare">https://github.com/Movax12/ca65hl</a>
+#### For Loop
+
+A C-style for loop.
+
+Usage:
+`for ( <init>, <condition>, <increment> ), strict`
+
+This macro requires brackets around a comma separated list of for init, condition and increment values. 
+Values for <init> and <increment> can be any amount of instructions separated by ':' and are both optional. 
+The <condition> can be anything that follows conditional expression syntax. The end of the code block for the 
+loop is defined by `next`
+
+Note: Code for <init> will always be executed. If any value is passed for <strict> the loop will only be 
+executed after <condition> is checked. If <strict> is not used, the loop will always be executed at least once. 
+If it is intended that the loop will be executed at least once, do not use strict - it avoids the generation of a JMP command.
+
+Example:
+
+    for ( ldy #15, !negative, dey )
+       lda (palPtr),y
+       sta backgroundPalette, y
+    next
+
+#### Switch Statement
+
+Macro **switch** works with macros **case**, and **endswitch** to build a list of constants and corresponding address table 
+to use as a jump table. Example:
+
+    switch a	; switch on register a
+    
+        case #0
+        
+            ; case 0 code
+            ; ...
+            break
+            
+        case #12
+        
+            ; case 12 code
+            ; ...
+            break
+            
+        case #34
+        
+            ; case 34 code
+            ; ...
+            ; no break, fall through to case #9
+            
+        case #9
+        
+            ; case 9 code
+            ; ...
+            break
+            
+        case #4 
+        case #5
+        case #6
+        case #7
+        
+            ; case 4,5,6,7 code
+            ; ...
+            break
+            
+        case default
+        
+            ; default code
+    
+    endswitch
+
+If the macro setSwitchStatementDataSeg is used first, the data table will be placed in the defined segment and will allow the macro to not have to include 
+a JMP command to skip the data tables. Example:
+
+    setSwitchStatementDataSeg "RODATA"
+    switch a
+    
+        case #0
+        
+            ; case 0 code
+            ; ...
+            break
+            
+        case #1
+        
+            ; case 1 code
+            ; ...
+            break
+            
+        case #2
+        
+            ; case 2 code
+            ; ...
+            break
+            
+        case #3
+        
+            ; case 3 code
+            ; ...
+            break
+            
+        case #4 
+        case #5
+        case #6
+        case #7
+        
+            ; case 4,5,6,7 code
+            ; ...
+            break
+    
+    endswitch
+
+The previous example has ordered cases starting at zero. In this case, add 
+the **goto** option to jump to the matching case without searching for a match:
+
+    setSwitchStatementDataSeg "RODATA"
+    switch index, goto
+    
+        case #0
+        
+            ; case 0 code
+            ; ...
+            break
+            
+        case #1
+        
+            ; case 1 code
+            ; ...
+            break
+            
+        case #2
+        
+            ; case 2 code
+            ; ...
+            break
+            
+        case #3
+        
+            ; case 3 code
+            ; ...
+            break
+            
+        case #4 
+        case #5
+        case #6
+        case #7
+        
+            ; case 4,5,6,7 code
+            ; ...
+            break
+    
+    endswitch
+    
+## Other Optimizations
+
+In the examples for **else** and **elseif**, it was show that an known flag status can be passed by the
+programmer to optimize the branch from a **JMP** instruction to a branch. The **if**, **else** and **elseif** 
+macros can also be optimized slightly further with two more optional annotations:
+
+### Chaining the **endif** Statement - chain
+
+When using **if** the option **chain** can be added as a parameter to branch to the **endif** of an
+enclosing **if**  in a nested **if** statement. Example:
+
+    if ( controller & #BUTTON_UP )
+        dec cursorIndex
+        if ( negative ), chain              ; When positive, branch to the endif of the enclosing if statement
+            inc cursorIndex
+        endif
+    elseif ( controller & #BUTTON_DOWN )
+        if ( cursorIndex < #7 ) ,chain      ; When value is 7 or greater, branch to the endif of the enclosing if statement
+            inc cursorIndex
+        endif
+    elseif ( controller & #BUTTON_START ) 
+        jmp doPause
+    endif
+    
+The macro code will verify that this option is used correctly with an **.assert**. (Can only be checked at link time.)
+If **__CA65HL_WARNING_LEVEL__** is non-zero the macro code will suggest to use this feature.
+
+### Optimizing tail call JMP before an **else** or **elseif** - jmp
+    
+When using **else** or **elseif** the option **jmp** can be added as a parameter if the last instruction before the 
+**else** or **elseif** is a **JMP** and it is known that the implied **JMP** or branch before the
+**else** or **elseif** will never be executed.
+Example:
+
+    if ( controller & #BUTTON_UP )
+        jmp doControllerUp
+    elseif ( controller & #BUTTON_DOWN ), jmp       ; suppress output of the JMP to the endif
+        jmp doControllerDown
+    elseif ( controller & #BUTTON_START ), jmp      ; suppress output of the JMP to the endif
+        jmp doPause
+    endif
+
+If **_CUSTOM_SYNTAX_** is non-zero, the macro code will verify that this option is used correctly with an **.assert**. (Can only be checked at link time.)
+If **_CUSTOM_SYNTAX_** is non-zero, and **__CA65HL_WARNING_LEVEL__** is non-zero the macro code will suggest to use this feature.
+If **_CUSTOM_SYNTAX_** is zero, this option can be used, but the macro code will not be able to verify its use.
+
+## Warnings
+
+The macros in this package attempt to give helpful error messages and warnings about how to use them. 
+Warnings will remind about register overwrites or other code generation that might not be obvious and could possibly 
+cause bugs in some cases. The identifier **__CA65HL_WARNING_LEVEL__** can be set from 0 to 2 to offer warnings about 
+some changes to registers or other changes to the state of the CPU that may not be obvious firsthand.
+Important errors or warnings will not be suppressed.
+
+
+END
