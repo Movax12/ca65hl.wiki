@@ -409,7 +409,7 @@ the assembler:
 ### Extended Syntax
 
 In the file `ca65hl.h` there is an check for the global identifier
-`\_CA65HL_USE_CUSTOM_SYNTAX_` If it is not defined or defined as a non-zero 
+`_CA65HL_USE_CUSTOM_SYNTAX_` If it is not defined or defined as a non-zero 
 value, `customSyntax.h` will be included in the source. This file enables
 an optional syntax for 6502 assembly that allows offsets and indexed opcodes 
 to be written like arrays.
@@ -678,7 +678,7 @@ statement. Example:
     endif
     
 The macro code will verify that this option is used correctly with 
-an `.assert`. (Can only be checked at link time.) If `\__CA65HL_WARNING_LEVEL__` 
+an `.assert`. (Can only be checked at link time.) If `__CA65HL_WARNING_LEVEL__` 
 is non-zero the macro code will suggest to use this feature where possible.
 
 #### Optimizing tail call JMP before an `else` or `elseif` - jmp
@@ -696,11 +696,11 @@ Example:
         jmp doPause
     endif
 
-If `\_CUSTOM_SYNTAX_` is non-zero, the macro code will verify that this option is 
+If `_CUSTOM_SYNTAX_` is non-zero, the macro code will verify that this option is 
 used correctly with an `.assert`. (Can only be checked at link time.)
-If `\_CUSTOM_SYNTAX_` is non-zero, and `\__CA65HL_WARNING_LEVEL__` is non-zero 
+If `_CUSTOM_SYNTAX_` is non-zero, and `__CA65HL_WARNING_LEVEL__` is non-zero 
 the macro code will suggest to use this feature where possible.
-If `\_CUSTOM_SYNTAX_` is zero, this option can be used, but the macro code 
+If `_CUSTOM_SYNTAX_` is zero, this option can be used, but the macro code 
 will not be able to verify its coorect use.
 
 ## Warnings
