@@ -678,7 +678,7 @@ statement. Example:
     endif
     
 The macro code will verify that this option is used correctly with 
-an `.assert`. (Can only be checked at link time.) If `\_\_CA65HL_WARNING_LEVEL__` 
+an `.assert`. (Can only be checked at link time.) If `\__CA65HL_WARNING_LEVEL__` 
 is non-zero the macro code will suggest to use this feature where possible.
 
 #### Optimizing tail call JMP before an `else` or `elseif` - jmp
@@ -698,7 +698,7 @@ Example:
 
 If `\_CUSTOM_SYNTAX_` is non-zero, the macro code will verify that this option is 
 used correctly with an `.assert`. (Can only be checked at link time.)
-If `\_CUSTOM_SYNTAX_` is non-zero, and `\_\_CA65HL_WARNING_LEVEL__` is non-zero 
+If `\_CUSTOM_SYNTAX_` is non-zero, and `\__CA65HL_WARNING_LEVEL__` is non-zero 
 the macro code will suggest to use this feature where possible.
 If `\_CUSTOM_SYNTAX_` is zero, this option can be used, but the macro code 
 will not be able to verify its coorect use.
@@ -707,7 +707,7 @@ will not be able to verify its coorect use.
 
 The macros in this package attempt to give helpful error messages and warnings 
 about how to use them. 
-The identifier `\_\_CA65HL_WARNING_LEVEL__` can be set from 0 to 2 to output
+The identifier `\__CA65HL_WARNING_LEVEL__` can be set from 0 to 2 to output
 warnings about some changes to registers, or optimizations that could be 
 applied that ca65 cannot determine on its own at assemble time 
 ( due to the one-pass assembly design ). Important errors or warnings will 
