@@ -707,7 +707,7 @@ will not be able to verify its coorect use.
 
 The macros in this package attempt to give helpful error messages and warnings 
 about how to use them. 
-The identifier `\__CA65HL_WARNING_LEVEL__` can be set from 0 to 2 to output
+The identifier `__CA65HL_WARNING_LEVEL__` can be set from 0 to 2 to output
 warnings about some changes to registers, or optimizations that could be 
 applied that ca65 cannot determine on its own at assemble time 
 ( due to the one-pass assembly design ). Important errors or warnings will 
